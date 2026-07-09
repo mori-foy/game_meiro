@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>最終課題</title>
+    <link rel="stylesheet" href="final.css">
+  </head>
+  <body>
+  <div align="center">
+    <h1 class="title">! 脱出ゲーム !</h1>
+    <img src="goal.png">
+
+<!--ジッパーを作成-->
+  <div class="container">
+  <div class="accordion accordion--typeA">
+    <input type="radio" id="open-1" class="accordion--open" name="accordion-1">
+    <input type="radio" id="close-1" class="accordion--close" name="accordion-1">
+    <label for="open-1" class="accordion__wrapper">
+    <dl class="accordion__box">
+    <dt class="accordion__title">
+     ルール
+    <label for="close-1" class="accordion__close"></label>
+    </dt>
+    <dd class="accordion__patition">
+    <span class="accordion__text">
+     制限時間内に赤い旗のゴールを目指そう。
+     ゴールしたら「クリア！」ボタンを押してね！
+     次のステージに飛べるボタンもあるけどなるべく使わないでね。
+     ステージは3つ。キーボード操作だよ！
+     光るボールに当たらないように気を付けてね。
+     下で練習してから挑戦しよう！
+    </span>
+
+  <div class="accordion__zipper">
+  <div class="pin">
+  <div class="pin__inner"></div>
+    </div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+     <div class="zip"></div>
+  </div>
+  </dd>
+  </dl>
+  </label>
+  </div>
+
+<br><br>
+
+<p>↓枠内をクリックしてから練習してね↓</p>
+
+<iframe src="final2.html" width="700" height="200"></iframe>
+</div>
+<input type="button" value="スタート！" onclick="oi();">
+
+<script>
+  //スタートボタン
+  function oi(){
+   window.location.href="final3.html";
+  }
+</script>
+  </body>
+</html>

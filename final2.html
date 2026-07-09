@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>練習ページ</title>
+  </head>
+  <body>
+  <canvas id="canvas" width="700" height="192"></canvas>
+
+<script>
+  //canvasの設定
+  var canvas = document.getElementById('canvas');
+  //コンテキストを取得
+  var ctx = canvas.getContext('2d');
+
+  //オブジェクトを作成
+  var minami = new Object();
+  minami.img = new Image();
+  minami.img.src = 'minami.png';
+  minami.width = 0;
+  minami.height = 0;
+  minami.x = 0;
+  minami.y = 0;
+  minami.move = 0;
+
+  //キーボードのオブジェクトを作成
+  var key = new Object();
+  key.up = false;
+  key.down = false;
+  key.right = false;
+  key.left = false;
+  key.push = '';
+
+/*ミニマップを作成する*/
+  //マップチップのImageオブジェクトを作る
+  var mapchip = new Image();
+  mapchip.src = 'map1.png';
+  //0は道、1は壁
+  var map = [
+  	[0, 1, 1, 1, 1, 1, 1, 1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1],
+  	[0, 0, 1, 0, 0, 0, 1, 0 ,0 ,0 ,1 ,0 ,0 ,0 ,1 ,0 ,0 ,0 ,1 ,1],
+  	[1, 0, 1, 0, 1, 0, 1, 0 ,1 ,0 ,1 ,0 ,1 ,0 ,1 ,0 ,1 ,0 ,1 ,1],
+  	[1, 0, 1, 0, 1, 0, 1, 0 ,1 ,0 ,1 ,0 ,1 ,0 ,1 ,0 ,1 ,0 ,1 ,1],
+  	[1, 0, 0, 0, 1, 0, 0, 0 ,1 ,0 ,0 ,0 ,1 ,0 ,0 ,0 ,1 ,0 ,0 ,1],
+  	[1, 1, 1, 1, 1, 1, 1, 1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1],
+  ]
+
+  function main() {
+    //canvasにマップを表示させる
+      for (var y=0; y<map.length; y++) {
+      for (var x=0; x<map[y].length; x++) {
+      if ( map[y][x] === 0 ) ctx.drawImage( mapchip, 0, 0, 32, 32, 32*x, 32*y, 32, 32 );
+      if ( map[y][x] === 1 ) ctx.drawImage( mapchip, 32, 0, 32, 32, 32*x, 32*y, 32, 32 );
+     }
+    }
+  //画像表示
+  ctx.drawImage(minami.img,minami.x,minami.y,28,32);
+
+/*自分を動かすプログラム*/
+    addEventListener("keydown", keydownfunc, false);
+    addEventListener("keyup", keyupfunc, false);
+
+    //方向キーが押されている場合は、キャラクターが移動する
+    if ( minami.move === 0 ) {
+    if ( key.left === true ) {
+  		var x = minami.x/32;
+  		var y = minami.y/32;
+			x--;
+
+  	if ( map[y][x] === 0 ) {
+  	  minami.move = 32;
+  		key.push = 'left';//今押されたキーを一時的に代入しておく
+     }
+　  }
+
+  	if ( key.up === true ) {
+  		var x = minami.x/32;
+  		var y = minami.y/32;
+    //上キーが押されたときは移動を制限
+  	if ( y > 0) {
+			y--;
+  	if ( map[y][x] === 0 ) {
+  		minami.move = 32;
+  		key.push = 'up';//今押されたキーを一時的に代入しておく
+    	}
+     }
+    }
+
+    //右側に壁がある時はキャラクターの右側が1になっている
+  	if ( key.right === true ) {
+    //xとyにキャラの座標を32で割った数を代入
+  		var x = minami.x/32;
+  		var y = minami.y/32;
+    //x座標に1たす
+	  	x++;
+    //map[x][y]はキャラが右方向に1移動したあとの座標を示す
+    //その座標が0のときのみ移動
+  	if ( map[y][x] === 0 ) {
+  		minami.move = 32;
+  		key.push = 'right';//今押されたキーを一時的に代入しておく
+     }
+    }
+
+  	if ( key.down === true ) {
+  		var x = minami.x/32;
+  		var y = minami.y/32;
+  	if ( y < 19 ) {
+			y++;
+  	if ( map[y][x] === 0 ) {
+  		minami.move = 32;
+  		key.push = 'down';//今押されたキーを一時的に代入しておく
+	  	}
+     }
+    }
+    }
+
+  	//minami.moveが0より大きい場合は、4pxずつ移動を続ける
+  	if (minami.move > 0) {
+  		minami.move -= 4;
+		if ( key.push === 'left' ) minami.x -= 4;
+		if ( key.push === 'up' ) minami.y -= 4;
+		if ( key.push === 'right' ) minami.x += 4;
+		if ( key.push === 'down' ) minami.y += 4;
+   }
+
+  requestAnimationFrame(main);
+  }
+
+  //ページと依存している全てのデータが読み込まれたら、main開始
+  addEventListener('load', main, false);
+
+  //キーボードが押されたときに呼び出される関数
+  function keydownfunc(event) {
+  	var key_code = event.keyCode;
+  	if( key_code === 37 ) key.left = true;
+  	if( key_code === 38 ) key.up = true;
+  	if( key_code === 39 ) key.right = true;
+  	if( key_code === 40 ) key.down = true;
+    	event.preventDefault();//方向キーでブラウザがスクロールしないようにする
+  }
+
+  //キーボードが放されたときに呼び出される関数
+  function keyupfunc(event) {
+  	var key_code = event.keyCode;
+  	if( key_code === 37 ) key.left = false;
+  	if( key_code === 38 ) key.up = false;
+  	if( key_code === 39 ) key.right = false;
+  	if( key_code === 40 ) key.down = false;
+  }
+</script>
+
+  </body>
+</html>

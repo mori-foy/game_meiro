@@ -1,0 +1,195 @@
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>クリア</title>
+  </head>
+  <style>
+    body{
+      background-color:orange;
+    }
+    #mouse-stalker {
+    pointer-events: none;
+    position: fixed;
+    top: -10px;
+    left: -10px;
+    width: 30px;
+    height: 30px;
+    background: rgba(0,165,160,0.5);
+    border-radius: 50%;
+    transform: translate(0,0);
+    transition: transform 0.2s;
+    transition-timing-function: ease-out;
+    z-index: 999;
+}
+  </style>
+
+  <body>
+  <div id="mouse-stalker"></div>
+   <!--オブジェクトを設置する-->
+  <div id="obake" STYLE="position:absolute">
+    <img src="obake.png" width="64" height="64">
+  </div>
+
+  <div id="goal" STYLE="position:absolute">
+    <img src="goal.png" width="32" height="32">
+  </div>
+
+  <div id="minami" STYLE="position:absolute">
+    <img src="minami.png" width="32" height="32">
+  </div>
+
+  <div align="center">
+    <br><br>
+    <h1 class="a">クリア！おめでとう！</h1>
+    <br><br>
+    <input type="button" value="ホームに戻る" onclick="back();">
+  </div>
+
+  <script>
+  //マウスストーカー
+  const stalker = document.getElementById('mouse-stalker');
+  document.addEventListener('mousemove', function (e) {
+    stalker.style.transform = 'translate(' + e.clientX + 'px, ' + e.clientY + 'px)';
+  });
+
+//3つのオブジェクトを動かす
+  obake.width = 64;
+  obake.height = 64;
+  locX = 0;  //現在位置(X)
+  locY = 0;  //現在位置(Y)
+  locXs = 0; //開始位置(X)
+  locYs = 0; //開始位置(Y)
+  locXe = 0; //最終位置(X)
+  locYe = 0; //最終位置(Y)
+
+  goal.width = 32;
+  goal.height = 32;
+  locX2 = 0;  //現在位置(X)
+  locY2 = 0;  //現在位置(Y)
+  locXs2 = 0; //開始位置(X)
+  locYs2 = 0; //開始位置(Y)
+  locXe2 = 0; //最終位置(X)
+  locYe2 = 0; //最終位置(Y)
+
+  minami.width = 32;
+  minami.height = 32;
+  locX3 = 0;  //現在位置(X)
+  locY3 = 0;  //現在位置(Y)
+  locXs3 = 0; //開始位置(X)
+  locYs3 = 0; //開始位置(Y)
+  locXe3 = 0; //最終位置(X)
+  locYe3 = 0; //最終位置(Y)
+
+//オバケを動かすプログラム
+ //上下左右の端の座標を取得して、その範囲内で動かす
+ function stage1(){
+  obj=document.getElementById("obake").style;
+
+ //左上端の座標を取得する
+  locXs = document.body.scrollLeft;
+  locYs = document.body.scrollTop;
+ //右下端の座標を取得する
+  locXe = locXs +document.body.clientWidth - obake.width;
+  locYe = locYs + document.body.clientHeight - obake.height;
+
+ //以下は10~50の乱数.範囲が大きいほどランダムに動く
+  if (locX<=locXs)
+  　　locAddX = Math.floor(Math.random()*50)+10;
+  if (locY<=locYs)
+  　　locAddY = Math.floor(Math.random()*50)+10;
+  if (locX>=locXe)
+  　　locAddX = (Math.floor(Math.random()*50)+10)*(-1);
+  if (locY>=locYe)
+  　　locAddY = (Math.floor(Math.random()*50)+10)*(-1);
+
+ //移動させる
+  locX = locX + locAddX;//決まった乱数をlocXに入力
+  if      (locX < locXs) locX=locXs;
+  else if (locX > locXe) locX=locXe;
+
+  locY = locY + locAddY;//決まった乱数をmYに入力
+  if      (locY < locYs) locY=locYs;
+  else if (locY > locYe) locY=locYe;
+
+  obj.left = locX;
+  obj.top  = locY;
+ }
+
+setInterval("stage1()", 3);
+
+//旗を動かすプログラム
+function stage2(){
+  obj2=document.getElementById("goal").style;
+
+  locXs2 = document.body.scrollLeft;
+  locYs2 = document.body.scrollTop;
+
+  locXe2 = locXs +document.body.clientWidth - goal.width;
+  locYe2 = locYs + document.body.clientHeight - goal.height;
+
+//跳ね返る角度をランダムに決める
+  if (locX2<=locXs)
+  　　locAddX2 = Math.floor(Math.random()*50)+10;//50~10のランダムな乱数
+  if (locY2<=locYs)
+  　　locAddY2 = Math.floor(Math.random()*50)+10;
+  if (locX2>=locXe2)
+  　　locAddX2 = (Math.floor(Math.random()*50)+10)*(-1);
+  if (locY2>=locYe2)
+  　　locAddY2 = (Math.floor(Math.random()*50)+10)*(-1);
+
+  locX2 = locX2 + locAddX2;//決まった乱数をlocXに入力
+  if      (locX2 < locXs2) locX2=locXs2;
+  else if (locX2 > locXe2) locX2=locXe2;
+
+  locY2 = locY2 + locAddY2;//決まった乱数をmYに入力
+  if      (locY2 < locYs2) locY2=locYs2;
+  else if (locY2 > locYe2) locY2=locYe2;
+
+  obj2.left = locX2;
+  obj2.top  = locY2;
+
+}
+setInterval("stage2()", 30);
+
+//自分を動かすプログラム
+//旗の時と同じ
+function stage3(){
+  obj3=document.getElementById("minami").style;
+
+    locXs3 = document.body.scrollLeft;
+    locYs3 = document.body.scrollTop;
+
+    locXe3 = locXs +document.body.clientWidth - goal.width;
+    locYe3 = locYs + document.body.clientHeight - goal.height;
+
+    if (locX3<=locXs)
+    　　locAddX3 = Math.floor(Math.random()*50)+10;//50~10のランダムな乱数
+    if (locY3<=locYs)
+    　　locAddY3 = Math.floor(Math.random()*50)+10;
+    if (locX3>=locXe3)
+    　　locAddX3 = (Math.floor(Math.random()*50)+10)*(-1);
+    if (locY3>=locYe3)
+    　　locAddY3 = (Math.floor(Math.random()*50)+10)*(-1);
+
+    locX3 = locX3 + locAddX3;//決まった乱数をlocXに入力
+    if      (locX3 < locXs3) locX3=locXs3;
+    else if (locX3 > locXe3) locX3=locXe3;
+
+    locY3 = locY3 + locAddY3;//決まった乱数をmYに入力
+    if      (locY3 < locYs3) locY3=locYs3;
+    else if (locY3 > locYe3) locY3=locYe3;
+
+    obj3.left = locX3;
+    obj3.top  = locY3;
+}
+setInterval("stage3()", 30);
+
+//ボタンを押すと最初のページに飛ぶ
+ function back(){
+ window.location.href="final.html";
+}
+
+</script>
+
+  </body>
+</html>
